@@ -13,7 +13,9 @@
 (function () {
   try {
     var saved = localStorage.getItem('theme');
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var theme = (saved === 'light' || saved === 'dark') 
+    ? saved 
+    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {}
 })();
@@ -71,14 +73,15 @@ body {
 }
 a { color: var(--text); text-decoration: none; }
 a:hover { color: var(--accent); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 p { margin: 0; line-height: 1.55; color: var(--muted); }
 h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.02em; }
 h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.04; letter-spacing: -.03em; }
-h2 { font-size: 24px; }
+h2, h3 { font-size: 24px; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 48px; }
 .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lbl.now { color: var(--accent); }
 
 /* ---------- Nav ---------- */
 .nav {
@@ -87,7 +90,7 @@ h2 { font-size: 24px; }
   display: flex; justify-content: space-between; align-items: center;
   padding: 20px 0; gap: 12px; flex-wrap: wrap;
 }
-.logo { font-weight: 700; font-size: 18px; color: #4BDE80; }
+.logo { font-weight: 700; font-size: 18px; color: var(--text); }
 .logo span { color: var(--accent); }
 .nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 24px); font-size: 15px; }
 
@@ -134,6 +137,8 @@ h2 { font-size: 24px; }
 .intro { justify-content: space-between; gap: 28px; }
 .intro .lead { max-width: 560px; font-size: clamp(16px, 2.2vw, 18px); }
 .intro h1 span { color: var(--accent); }
+.intro-text { display: flex; flex-direction: column; gap: 16px; }
+.intro .chips { gap: 12px; }
 .status::before { content: "●"; color: var(--accent); margin-right: 6px; }
 .photo { align-items: center; justify-content: center; text-align: center; gap: 18px; }
 .photo img {
@@ -166,14 +171,12 @@ h2 { font-size: 24px; }
 
 /* Learning */
 .step { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); }
-.step .lbl.now { color: var(--accent); }
-.step .empty { font-size: 14px; border: 1px dashed var(--line-strong); border-radius: 8px; padding: 10px 12px; }
+.step .empty { font-size: 14px; color: var(--text); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 10px 12px; }
 
 /* Journey */
 .jr { display: flex; gap: 28px; padding: 18px 0; border-top: 1px solid var(--line); }
 .jr:last-child { border-bottom: 1px solid var(--line); }
 .jr .lbl { width: 190px; flex: none; }
-.jr .lbl.now { color: var(--accent); }
 .jr b { font-weight: 600; font-size: 17px; }
 .jr p { font-size: 14px; margin-top: 4px; }
 
@@ -181,6 +184,7 @@ h2 { font-size: 24px; }
 .cta { background: var(--cta); border-color: var(--cta); flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
 .cta:hover { border-color: var(--cta); }
 .cta h2 { font-size: clamp(24px, 4vw, 34px); color: #FFFFFF; max-width: 520px; }
+.cta .chips { gap: 10px; }
 .cta .btn { background: #0E0F11; border-color: #0E0F11; color: #FFFFFF; }
 .cta .btn:hover { color: var(--green); }
 
@@ -201,7 +205,6 @@ h2 { font-size: 24px; }
     .btn { flex: 1 1 100%; }
     .cta { flex-direction: column; align-items: center; text-align: center; }
     .cta .chips { width: 100%; max-width: 360px; justify-content: center; }
-    .theme-toggle { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -233,12 +236,12 @@ h2 { font-size: 24px; }
     <!-- Intro -->
     <section class="tile s3 intro">
       <span class="lbl status">Open to freelance work · Kathmandu</span>
-      <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="intro-text">
         <h1>Hi, I'm Roshan.<br><span>I build for the web.</span></h1>
         <p class="lead">Full-stack developer and IT student. I build WordPress sites for real clients and custom apps with Django and React.</p>
       </div>
-      <div class="chips" style="gap:12px">
-        <a class="btn primary" href="roshan_sunuwar_cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <div class="chips">
+        <a class="btn primary" href="roshan_sunuwar_cv.pdf" target="_blank" rel="noopener">View CV</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </section>
@@ -254,7 +257,7 @@ h2 { font-size: 24px; }
       <div class="shot">
         <!-- Replace with: <img src="lama-adventures.jpg" alt="Lama Adventures website"> -->
         <!-- <span class="lbl">[Screenshot – Lama Adventures]</span> -->
-         <img src="./lama_adventures.png" atl="Lama Adventures" />
+         <img src="./lama_adventures.png" alt="Lama Adventures" />
       </div>
       <div>
         <span class="lbl">Featured · Client project</span>
@@ -268,7 +271,7 @@ h2 { font-size: 24px; }
     <!-- Projects -->
     <article class="tile s2">
       <span class="lbl">Project · Full-stack</span>
-      <h3 style="font-size:24px">Full-Stack Web App</h3>
+      <h3>Full-Stack Web App</h3>
       <p>CRUD app with user authentication, a REST API and a component-based React front end.</p>
       <div class="chips"><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">React</span></div>
       <a class="link" href="https://github.com/roshansunuwar/QnA" target="_blank" rel="noopener">GitHub ↗</a>
@@ -276,7 +279,7 @@ h2 { font-size: 24px; }
 
     <article class="tile s2">
       <span class="lbl">Project · Front-end</span>
-      <h3 style="font-size:24px">Responsive Website</h3>
+      <h3>Responsive Website</h3>
       <p>Multi-device interface with interactive navigation and clean responsive layouts.</p>
       <div class="chips"><span class="chip">HTML</span><span class="chip">Bootstrap</span><span class="chip">JavaScript</span></div>
       <a class="link" href="https://github.com/roshansunuwar/DogChew" target="_blank" rel="noopener">GitHub ↗</a>
@@ -294,13 +297,13 @@ h2 { font-size: 24px; }
       </div>
     </section>
 
-    <!-- Learning (edit these to what you are really learning) -->
+    <!-- Learning  -->
     <section class="tile s2">
       <h2>Learning</h2>
       <div>
         <div class="step"><span class="lbl now">● Now</span><div class="chips"><span class="chip learning">Numpy</span><span class="chip learning">Pandas</span></div></div>
         <div class="step"><span class="lbl">○ Next</span><div class="chips"><span class="chip learning">Django REST (revision)</span><span class="chip learning">AI Agent</span></div></div>
-        <div class="step"><span class="lbl">○ Building</span><p class="empty" style="color:var(--text)">Picking my First AI Project. Check back soon</p></div>
+        <div class="step"><span class="lbl">○ Building</span><p class="empty">Picking my First AI Project. Check back soon</p></div>
       </div>
     </section>
 
@@ -319,7 +322,7 @@ h2 { font-size: 24px; }
     <!-- Contact -->
     <footer id="contact" class="tile s4 cta">
       <h2>Let's build something together.</h2>
-      <div class="chips" style="gap:10px">
+      <div class="chips">
         <a class="btn" href="mailto:developer.sunuwar@gmail.com">Email</a>
         <a class="btn" href="https://github.com/roshansunuwar" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/roshan-sunuwar/" target="_blank" rel="noopener">LinkedIn</a>
@@ -333,18 +336,26 @@ h2 { font-size: 24px; }
 (function () {
   var root = document.documentElement;
   var btn = document.getElementById('themeToggle');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var BAR_COLORS = { dark: '#0E0F11', light: '#F6F7F3' };
 
-  function label() {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+  function current() { return root.getAttribute('data-theme') === 'light' ? 'light': 'dark' }
+
+  function other(theme) { return theme === 'dark' ? 'light' : 'dark'}
+
+  // Keep the browser bar colour and the button label in step with the theme
+  function sync() {
+    var theme = current();
+    if (meta) meta.setAttribute('content', BAR_COLORS[theme]);
+    btn.setAttribute('aria-label', 'Switch to ' + other(theme) + ' theme');
   }
-  label();
+  sync();
 
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  btn.addEventListener('click', function() {
+    var next = other(current());
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
+    sync();
   });
 })();
 </script>
