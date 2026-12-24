@@ -4,9 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0E0F11">
-<title>Roshan Sunuwar</title>
-<meta name="description" content="Roshan Sunuwar, full-stack web developer from Kathmandu. WordPress, Django and React.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0A0A0A">
+<title>Roshan Sunuwar | Full-Stack Developer</title>
+<meta name="description" content="Roshan Sunuwar, full-stack web developer from Kathmandu. Django, React and WordPress.">
+<link rel="canonical" href="https://www.roshansunuwar.com.np/">
+
+<!-- Open Graph (LinkedIn, WhatsApp, Facebook, Slack) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roshan Sunuwar">
+<meta property="og:title" content="Roshan Sunuwar | Full-Stack Developer">
+<meta property="og:description" content="Full-stack developer from Kathmandu. Custom apps with Django and React, and WordPress sites for real clients.">
+<meta property="og:url" content="https://www.roshansunuwar.com.np/">
+<meta property="og:image" content="https://www.roshansunuwar.com.np/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Roshan Sunuwar, full-stack developer">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roshan Sunuwar | Full-Stack Developer">
+<meta name="twitter:description" content="Full-stack developer from Kathmandu. Django, React and WordPress.">
+<meta name="twitter:image" content="https://www.roshansunuwar.com.np/og-image.jpg">
+
 
 <!-- Set the theme before the page paints, so there is no flash -->
 <script>
@@ -28,39 +49,41 @@
 <style>
 /* ---------- Theme colours ---------- */
 :root, [data-theme="dark"] {
-  --bg: #0E0F11;
-  --tile: #17191C;
-  --line: #26292E;
-  --line-strong: #3A3E45;
-  --text: #F2F2EE;
-  --muted: #A3A7AD;
-  --chip: #D5D7DA;
-  --accent: #C6F36B;          /* lime: dots, links, dashed chips */
-  --feat-bg: #1A2A1F;
-  --feat-line: #2C4733;
-  --feat-text: #C3CFC4;
-  --feat-label: #B9D9A0;
-  --shot: #223A2A;
+  --bg: #0A0A0A;
+  --tile: #141414;
+  --line: #262626;
+  --line-strong: #3D3A2E;
+  --text: #F5F1E6;
+  --muted: #A8A397;
+  --chip: #E0DACA;
+  --accent: #F3B339;          
+  --gold: #F3B339;          
+  --cta: #F3B339;
+  --feat-bg: #1E170A;
+  --feat-line: #4D3A12;
+  --feat-text: #D6CDB4;
+  --feat-label: #F7C766;
+  --shot: #2E2410;
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --bg: #F6F7F3;
+  --bg: #FBF9F4;
   --tile: #FFFFFF;
-  --line: #E2E4DD;
-  --line-strong: #C9CCC3;
-  --text: #15171A;
-  --muted: #565B62;
-  --chip: #34383E;
-  --accent: #166534;          /* deep green: readable on white */
-  --feat-bg: #EAF4EC;
-  --feat-line: #C5DFCC;
-  --feat-text: #3C5243;
-  --feat-label: #2F6B42;
-  --shot: #D5E9DA;
+  --line: #EAE4D3;
+  --line-strong: #D3C9AB;
+  --text: #17140A;
+  --muted: #5E574A;
+  --chip: #3B352A;
+  --accent: #9A6700;          
+  --gold: #D99A1E;
+  --cta: #D99A1E;
+  --feat-bg: #FFF5DE;
+  --feat-line: #F5DCA3;
+  --feat-text: #5E4A1B;
+  --feat-label: #9A6700;
+  --shot: #FBEBC2;
   color-scheme: light;
 }
-:root { --green: #4ADE80; --cta: #166534; }
-
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -115,6 +138,10 @@ h2, h3 { font-size: 24px; }
   display: flex; flex-direction: column; gap: 14px; min-width: 0;
   transition: border-color .2s, background .25s;
 }
+
+.wide { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.wide > div:first-child { display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+
 .tile:hover { border-color: var(--line-strong); }
 .s2 { grid-column: span 2; } .s3 { grid-column: span 3; } .s4 { grid-column: span 4; }
 
@@ -130,8 +157,8 @@ h2, h3 { font-size: 24px; }
   min-height: 46px; padding: 0 22px; border-radius: 999px;
   font-weight: 600; font-size: 15px; border: 1px solid var(--line-strong);
 }
-.btn.primary { background: var(--green); border-color: var(--green); color: #0E0F11; }
-.btn.primary:hover { color: #0E0F11; opacity: .85; }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: #0A0A0A; }
+.btn.primary:hover { color: #0A0A0A; opacity: .85; }
 
 /* Intro + photo */
 .intro { justify-content: space-between; gap: 28px; }
@@ -144,11 +171,11 @@ h2, h3 { font-size: 24px; }
 .photo img {
   width: min(100%, 220px); aspect-ratio: 1; border-radius: 50%;
   object-fit: cover; object-position: 50% 20%; display: block;
-  border: 3px solid var(--green); padding: 5px; background: var(--tile);
+  border: 3px solid var(--gold); padding: 5px; background: var(--tile);
 }
 .photo b { font-size: 18px; font-weight: 600; }
 .photo .cap { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-.photo .cap::before { content: "●"; color: var(--green); margin-right: 6px; }
+.photo .cap::before { content: "●"; color: var(--gold); margin-right: 6px; }
 
 /* Featured project */
 .feat { flex-direction: row; gap: 28px; background: var(--feat-bg); border-color: var(--feat-line); }
@@ -180,13 +207,15 @@ h2, h3 { font-size: 24px; }
 .jr b { font-weight: 600; font-size: 17px; }
 .jr p { font-size: 14px; margin-top: 4px; }
 
-/* Contact bar (always deep green with white text) */
+/* Contact bar (gold with dark text) */
 .cta { background: var(--cta); border-color: var(--cta); flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
 .cta:hover { border-color: var(--cta); }
-.cta h2 { font-size: clamp(24px, 4vw, 34px); color: #FFFFFF; max-width: 520px; }
+.cta-text { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+.cta h2 { font-size: clamp(24px, 4vw, 34px); color: #0A0A0A; }
+.cta p { color: #2B2410; }
 .cta .chips { gap: 10px; }
-.cta .btn { background: #0E0F11; border-color: #0E0F11; color: #FFFFFF; }
-.cta .btn:hover { color: var(--green); }
+.cta .btn { background: #0A0A0A; border-color: #0A0A0A; color: #F5F1E6; }
+.cta .btn:hover { color: var(--gold); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
@@ -205,6 +234,8 @@ h2, h3 { font-size: 24px; }
     .btn { flex: 1 1 100%; }
     .cta { flex-direction: column; align-items: center; text-align: center; }
     .cta .chips { width: 100%; max-width: 360px; justify-content: center; }
+    .wide { flex-direction: column; align-items: flex-start; }
+    .cta-text { align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -238,7 +269,7 @@ h2, h3 { font-size: 24px; }
       <span class="lbl status">Open to freelance work · Kathmandu</span>
       <div class="intro-text">
         <h1>Hi, I'm Roshan.<br><span>I build for the web.</span></h1>
-        <p class="lead">Full-stack developer and IT student. I build WordPress sites for real clients and custom apps with Django and React.</p>
+        <p class="lead">Full-stack developer and IT student. I build custom apps with Django and React, and WordPress sites for real clients.</p>
       </div>
       <div class="chips">
         <a class="btn primary" href="roshan_sunuwar_cv.pdf" target="_blank" rel="noopener">View CV</a>
@@ -267,13 +298,22 @@ h2, h3 { font-size: 24px; }
         <a class="link" href="https://lamaadventures.com" target="_blank" rel="noopener">Visit lamaadventures.com ↗</a>
       </div>
     </section>
+    <article class="tile s4 wide">
+      <div>
+        <span class="lbl">Client project</span>
+        <h3>Hotel Association Muktinath</h3>
+        <p>WordPress website for the Hotel Association Muktinath.</p>
+      </div>
+      <div class="chips"><span class="chip">WordPress</span></div>
+      <a class="link" href="https://hotelassociationmuktinath.com" target="_blank" rel="noopener">Visit site ↗</a>
+    </article>
 
     <!-- Projects -->
     <article class="tile s2">
       <span class="lbl">Project · Full-stack</span>
       <h3>Full-Stack Web App</h3>
-      <p>CRUD app with user authentication, a REST API and a component-based React front end.</p>
-      <div class="chips"><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">React</span></div>
+      <p>CRUD app with user authentication, a Python/Django REST API and a component-based React front end.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">React</span></div>
       <a class="link" href="https://github.com/roshansunuwar/QnA" target="_blank" rel="noopener">GitHub ↗</a>
     </article>
 
@@ -301,9 +341,9 @@ h2, h3 { font-size: 24px; }
     <section class="tile s2">
       <h2>Learning</h2>
       <div>
-        <div class="step"><span class="lbl now">● Now</span><div class="chips"><span class="chip learning">Numpy</span><span class="chip learning">Pandas</span></div></div>
-        <div class="step"><span class="lbl">○ Next</span><div class="chips"><span class="chip learning">Django REST (revision)</span><span class="chip learning">AI Agent</span></div></div>
-        <div class="step"><span class="lbl">○ Building</span><p class="empty">Picking my First AI Project. Check back soon</p></div>
+        <div class="step"><span class="lbl now">● Now</span><div class="chips"><span class="chip learning">NumPy</span><span class="chip learning">Pandas</span></div></div>
+        <div class="step"><span class="lbl">○ Next</span><div class="chips"><span class="chip learning">Django REST (revision)</span><span class="chip learning">AI Agents</span></div></div>
+        <div class="step"><span class="lbl">○ Building</span><p class="empty">Planning my First AI Project.</p></div>
       </div>
     </section>
 
@@ -311,8 +351,8 @@ h2, h3 { font-size: 24px; }
     <section id="journey" class="tile s4">
       <h2>Journey</h2>
       <div>
-        <div class="jr"><span class="lbl now">● Aug 2025 – Now</span><div><b>Web Developer</b><p>Ontreat Service Pvt. Ltd. · Started as a Web Developer Intern, now a Web Developer. Full-stack development with Python, Django and React, plus client WordPress sites with custom themes and plugins.</p></div></div>
-        <div class="jr"><span class="lbl">○ Aug 2025 – Feb 2026</span><div><b>Web Developer Intern</b><p>Ontreat Service Pvt. Ltd. · Full-stack development with Django and React, plus WordPress site building, theme customization and CMS management</p></div></div>
+        <div class="jr"><span class="lbl now">● Feb 2026 – Now</span><div><b>Web Developer</b><p>OnTreat Service Pvt. Ltd. · Full-stack development with Python, Django and React, plus client WordPress sites with custom themes and plugins.</p></div></div>
+        <div class="jr"><span class="lbl">○ Aug 2025 – Feb 2026</span><div><b>Web Developer Intern</b><p>OnTreat Service Pvt. Ltd. · Full-stack development with Django and React, plus WordPress site building, theme customization and CMS management.</p></div></div>
         <div class="jr"><span class="lbl">○ Expected 2027</span><div><b>B.Sc. (Hons.) Information Technology</b><p>Techspire College, Kathmandu</p></div></div>
         <div class="jr"><span class="lbl">○ 2021 – 2024</span><div><b>Diploma in Computer Engineering</b><p>ACME College of Engineering, Lalitpur</p></div></div>
         <div class="jr"><span class="lbl">○ 2019</span><div><b>Secondary Education Examination (SEE)</b><p>Nepal Police H.S.B School, Kavre</p></div></div>
@@ -320,25 +360,29 @@ h2, h3 { font-size: 24px; }
     </section>
 
     <!-- Certifications -->
-    <!-- <section id="certifications" class="tile s4">
+    <section id="certifications" class="tile s4">
       <h2>Certifications</h2>
       <div>
-        <div class="jr">
-          <span class="lbl now">Dec 2026</span>
-          <div>
-            <b>Claude 101</b>
-            <p>Claude Academy · Course completion badge</p>
-            <a class="link" href="https://academy.claude.com/verify/00724f15f5b70d635cad73fc680451fd" target="_blank" rel="noopener">Verify badge ↗</a>
-          </div>
-        </div>
+        <div class="jr"><span class="lbl now">Dec 2026</span><div><b>Claude Code 101</b><p>Claude Academy (Anthropic)</p>
+          <a class="link" href="https://academy.claude.com/verify/287a2d90978a20a04161b61868e3cb2d" target="_blank" rel="noopener">Verify badge ↗</a></div></div>
+        <div class="jr"><span class="lbl">Dec 2026</span><div><b>Introduction to Model Context Protocol</b><p>Claude Academy (Anthropic)</p>
+          <a class="link" href="https://academy.claude.com/verify/b7a1de1fbcbdfcae781909be5c42a937" target="_blank" rel="noopener">Verify badge ↗</a></div></div>
+        <div class="jr"><span class="lbl">Apr 2025</span><div><b>Intermediate Python</b><p>DataCamp</p>
+          <a class="link" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/09ca368f3fcd9d859bea2fbc6ab29b179864e0a0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa" target="_blank" rel="noopener">Verify badge ↗</a></div></div>
+        <div class="jr"><span class="lbl">Mar 2025</span><div><b>Intermediate Git</b><p>DataCamp</p>
+          <a class="link" href="https://www.datacamp.com/completed/statement-of-accomplishment/course/1227020a5875b4e6c6e7cc8a381182bbce534d0a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa" target="_blank" rel="noopener">Verify badge ↗</a></div></div></div>
+          
       </div>
-    </section> -->
+    </section>
 
     <!-- Contact -->
     <footer id="contact" class="tile s4 cta">
-      <h2>Let's build something together.</h2>
+      <div class="cta-text">
+        <h2>Let's build something together.</h2>
+        <p>Open to freelance work. Email is the fastest way to reach me.</p>
+      </div>
       <div class="chips">
-        <a class="btn" href="mailto:developer.sunuwar@gmail.com">Email</a>
+        <a class="btn" href="mailto:developer.sunuwar@gmail.com">Email me</a>
         <a class="btn" href="https://github.com/roshansunuwar" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/roshan-sunuwar/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -352,7 +396,7 @@ h2, h3 { font-size: 24px; }
   var root = document.documentElement;
   var btn = document.getElementById('themeToggle');
   var meta = document.querySelector('meta[name="theme-color"]');
-  var BAR_COLORS = { dark: '#0E0F11', light: '#F6F7F3' };
+  var BAR_COLORS = { dark: '#0A0A0A', light: '#FBF9F4' };
 
   function current() { return root.getAttribute('data-theme') === 'light' ? 'light': 'dark' }
 
