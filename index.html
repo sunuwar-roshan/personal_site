@@ -183,8 +183,8 @@ h2, h3 { font-size: 24px; }
   aspect-ratio: 5 / 3; border-radius: 12px; background: var(--shot); overflow: hidden;
 }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.link { font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
-.link:hover { text-decoration-thickness: 2px; }
+.link { font-weight: 600; color: var(--accent); align-self: flex-start; }
+.link:hover { opacity: .85; }
 
 /* Project note */
 .note { font-size: 14px; }
@@ -307,7 +307,8 @@ h2, h3 { font-size: 24px; }
     <article class="tile s2">
       <span class="lbl">OnTreat · Private repo</span>
       <h3>Stock Market Assistant</h3>
-      <p>So far I have worked on stock data scrapers, technical indicators and charts, background tasks, live updates and vector search.</p>
+      <p>A Nepal stock market assistant that collects price and news data, calculates technical indicators, draws charts and answers questions using Ollama.</p>
+      <p>So far I have worked on data scrapers, indicators and charts, background tasks, live updates and vector search.</p>
       <p class="note"><b>Fundamentals:</b> data pipelines, asynchronous processing, real-time communication, vector search.</p>
       <div class="chips"><span class="chip">Django</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">WebSockets</span><span class="chip">React</span><span class="chip">Ollama</span></div>
     </article>
